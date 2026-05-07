@@ -5,6 +5,7 @@ import { UpdateCategoryDto } from './dto/update-category.dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Category } from './entities/category.entity';
 import { isValidObjectId, Model } from 'mongoose';
+import { PaginationDto } from '../common/dto/pagination.dto'
 
 @Injectable()
 export class CategoriesService {
@@ -24,8 +25,10 @@ export class CategoriesService {
     
   }
 
-  findAll() {
-    return `This action returns all categories`;
+  findAll( paginationParams: PaginationDto ) {
+    const { limit = 10, offset = 0 } = paginationParams
+
+    return this.categoryModel.find().limit(limit).skip(offset).select('-__v')
   }
 
   async findOne(term: string) {

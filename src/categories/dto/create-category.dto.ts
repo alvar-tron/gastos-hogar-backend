@@ -4,5 +4,5 @@ export class CreateCategoryDto {
     @IsString()
     name: string;
     @IsString()
-    readonly imageUrl: string;
+    imageUrl: string;
 }

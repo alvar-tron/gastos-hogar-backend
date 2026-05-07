@@ -7,6 +7,7 @@ import { Category, CategorySchema } from './entities/category.entity';
 @Module({
   controllers: [CategoriesController],
   providers: [CategoriesService],
+  exports: [MongooseModule],
   imports: [
     MongooseModule.forFeature([{
       name: Category.name,
